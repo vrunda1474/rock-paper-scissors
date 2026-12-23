@@ -1,0 +1,372 @@
+/* ==========================================
+   WEBSITE DESIGN
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #29204d,
+        #111222 65%
+    );
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    background: #191b30;
+    border: 1px solid #353454;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 80px #0005;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.brand {
+    color: #9895bb;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    color: #c4b5fd;
+    margin: 15px 0;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #a4a6bf;
+    line-height: 1.6;
+    margin: 15px 0 25px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.main-button {
+    border: none;
+    background: linear-gradient(
+        135deg, #6366f1, #8b5cf6
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 17px 35px;
+    border-radius: 14px;
+    min-width: 210px;
+    transition: 0.25s;
+    box-shadow: 0 5px 25px #6366f140;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #8b5cf680;
+}
+
+.sound-button {
+    display: block;
+    margin: 18px auto;
+    background: transparent;
+    border: none;
+    color: #b5a7ef;
+    font-size: 13px;
+}
+
+/* ==========================================
+   ANIMATED ROBOT
+========================================== */
+
+.robot {
+    width: 240px;
+    max-width: 80%;
+    margin: 0 auto;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(0.08);
+    }
+}
+
+.antenna-light {
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 0 7px var(--robot-accent, #67e8f9));
+    }
+}
+
+.robot.talking .mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: talk 0.25s infinite alternate;
+}
+
+@keyframes talk {
+
+    from {
+        transform: scaleY(0.3);
+    }
+
+    to {
+        transform: scaleY(1.7);
+    }
+}
+
+/* ==========================================
+   COUNTDOWN TIMER
+========================================== */
+
+.timer {
+    position: relative;
+    width: 115px;
+    height: 115px;
+    margin: 20px auto;
+}
+
+.timer svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-background {
+    fill: none;
+    stroke: #30334c;
+    stroke-width: 7;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: #a78bfa;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 0;
+}
+
+.timer-number {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 46px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   CHOICE CARDS
+========================================== */
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.choice {
+    background: #282b46;
+    border: 2px solid #393e5b;
+    border-radius: 20px;
+    color: white;
+    padding: 20px 8px;
+    transition: 0.25s;
+}
+
+.choice:hover {
+    transform: translateY(-7px);
+    background: #38345e;
+    border-color: #a78bfa;
+    box-shadow: 0 0 20px #8b5cf650;
+}
+
+.choice:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.hand-icon {
+    width: 100%;
+    max-width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.choice-name {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ==========================================
+   RESULT SCREEN
+========================================== */
+
+.battle {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.battle-card {
+    background: #282b46;
+    border-radius: 20px;
+    padding: 20px 10px;
+    animation: reveal 0.5s ease;
+}
+
+@keyframes reveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.vs {
+    color: #a78bfa;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.result-text {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 20px 0 12px;
+}
+
+.win {
+    color: #86efac;
+}
+
+.lose {
+    color: #fb7185;
+}
+
+.draw {
+    color: #fcd34d;
+}
+
+@media (max-width: 450px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .choices {
+        gap: 7px;
+    }
+
+    .hand-icon {
+        height: 75px;
+    }
+
+    .choice-name {
+        font-size: 12px;
+    }
+}
+
+/* Result-specific robot personalities */
+.robot .eye, .robot .mouth {
+    stroke: var(--robot-accent, #67e8f9);
+    transition: stroke 0.3s ease;
+}
+.robot .antenna-light {
+    fill: var(--robot-accent, #67e8f9);
+}
+.robot #leftEar, .robot #rightEar, .robot .cheek {
+    fill: var(--robot-accent, #67e8f9);
+    transition: fill 0.3s ease;
+}
+
+/* Continuous play controls */
+.exit-button {
+    display: block;
+    margin: 18px auto 0;
+    padding: 12px 30px;
+    border: 1px solid #fb7185;
+    border-radius: 12px;
+    background: transparent;
+    color: #fda4af;
+    font-size: 15px;
+    font-weight: bold;
+}
+.exit-button:hover { background: #fb71851a; }
+.next-round { color: #c4b5fd; font-size: 14px; margin: 12px 0; }
+
+/* Robot memory */
+.memory-panel { margin-top: 25px; padding: 18px 12px; background: #22243c;
+    border: 1px solid #353454; border-radius: 18px; text-align: left; }
+.memory-header { display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 10px; }
+.memory-header h3 { font-size: 16px; color: #c4b5fd; }
+.memory-count, .memory-empty { color: #a4a6bf; font-size: 12px; }
+.memory-scroll { overflow-x: auto; }
+.memory-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.memory-table th, .memory-table td { padding: 9px 5px; text-align: center;
+    border-bottom: 1px solid #353454; white-space: nowrap; }
+.memory-table th { color: #a4a6bf; font-weight: normal; }
+.memory-table tr:last-child td { border-bottom: none; }
+.memory-empty { padding: 8px 0; }

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Rock Paper Scissors</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ======================================
+     HAND ILLUSTRATIONS
+======================================= -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     style="position:absolute"
+     aria-hidden="true">
+
+    <defs>
+
+        <symbol id="rock" viewBox="0 0 100 100">
+
+            <path d="M29 83 L24 69
+                     Q14 60 19 43
+                     L23 29 Q27 20 35 25
+                     Q39 13 48 20
+                     Q55 12 63 22
+                     Q74 16 79 30
+                     L84 49 Q88 68 73 82
+                     L73 94 L34 94 Z"
+                  fill="#ffd19a"
+                  stroke="#ae7950"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+
+            <path d="M35 25 L33 48
+                     M48 20 L46 43
+                     M63 22 L60 42
+                     M77 30 L72 48
+                     M23 48 Q40 36 53 50
+                     Q54 58 43 60
+                     L33 60"
+                  fill="none"
+                  stroke="#ae7950"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+        </symbol>
+
+        <symbol id="paper" viewBox="0 0 100 100">
+
+            <path d="M34 94 L32 80
+                     L13 55 Q8 45 17 43
+                     Q22 42 32 54
+                     L28 21 Q28 13 35 13
+                     Q42 13 42 22
+                     L45 42 L45 10
+                     Q45 3 52 3
+                     Q59 3 59 11
+                     L59 42 L63 15
+                     Q64 8 71 10
+                     Q77 11 76 19
+                     L73 47 L79 30
+                     Q82 23 88 27
+                     Q93 30 89 40
+                     L83 67 Q80 79 71 84
+                     L71 94 Z"
+                  fill="#ffd19a"
+                  stroke="#ae7950"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+
+            <path d="M32 54 Q48 50 48 69"
+                  fill="none"
+                  stroke="#ae7950"
+                  stroke-width="3"/>
+
+        </symbol>
+
+        <symbol id="scissors" viewBox="0 0 100 100">
+
+            <path d="M34 94 L30 80
+                     Q17 70 21 54
+                     L15 20 Q13 10 21 9
+                     Q28 7 31 17
+                     L43 46 L53 12
+                     Q56 3 64 7
+                     Q71 10 67 20
+                     L58 47 Q68 38 74 47
+                     Q83 41 87 54
+                     L86 68 Q82 81 73 84
+                     L73 94 Z"
+                  fill="#ffd19a"
+                  stroke="#ae7950"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+
+            <path d="M58 47 L55 61
+                     M74 47 L70 61
+                     M24 61 Q36 43 49 54
+                     Q56 63 43 67
+                     L34 67"
+                  fill="none"
+                  stroke="#ae7950"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+        </symbol>
+
+    </defs>
+
+</svg>
+
+
+<div class="container">
+
+    <div class="brand">
+        Rock Paper Scissors
+    </div>
+
+    <!-- ==================================
+         ROBOT CHARACTER
+    =================================== -->
+
+    <div class="robot" id="robot">
+
+        <svg viewBox="0 0 240 170"
+             width="100%"
+             aria-label="Animated robot">
+
+            <!-- Antenna -->
+
+            <line x1="120" y1="30"
+                  x2="120" y2="12"
+                  stroke="#a5b4fc"
+                  stroke-width="5"/>
+
+            <circle class="antenna-light"
+                    cx="120" cy="10" r="7"
+                    fill="#67e8f9"/>
+
+            <!-- Ears -->
+
+            <rect id="leftEar" x="30" y="65"
+                  width="23" height="48"
+                  rx="10" fill="#818cf8"/>
+
+            <rect id="rightEar" x="187" y="65"
+                  width="23" height="48"
+                  rx="10" fill="#818cf8"/>
+
+            <!-- Robot head -->
+
+            <rect x="48" y="29"
+                  width="144" height="130"
+                  rx="32" fill="#cbd5e1"/>
+
+            <!-- Face screen -->
+
+            <rect x="61" y="43"
+                  width="118" height="100"
+                  rx="23" fill="#101827"/>
+
+            <!-- Eyes -->
+
+            <path id="leftEye"
+                  class="eye"
+                  d="M78 81 Q91 59 104 81"
+                  stroke="#67e8f9"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <path id="rightEye"
+                  class="eye"
+                  d="M136 81 Q149 59 162 81"
+                  stroke="#67e8f9"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <!-- Cheeks -->
+
+            <ellipse class="cheek" cx="79" cy="101"
+                     rx="10" ry="5"
+                     fill="#f472b6" opacity="0.5"/>
+
+            <ellipse class="cheek" cx="161" cy="101"
+                     rx="10" ry="5"
+                     fill="#f472b6" opacity="0.5"/>
+
+            <!-- Mouth -->
+
+            <path id="mouth"
+                  class="mouth"
+                  d="M105 105 Q120 125 135 105"
+                  stroke="#67e8f9"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+        </svg>
+
+
+    </div>
+
+
+    <!-- ==================================
+         WELCOME SCREEN
+    =================================== -->
+
+    <section id="welcomeScreen">
+
+        <h1>Hey human!</h1>
+
+        <h2>Let's play?</h2>
+
+        <p class="subtitle">
+            Think you can beat a robot?<br>
+            Let's find out!
+        </p>
+
+        <button class="main-button"
+                onclick="startGame()">
+
+            PLAY NOW →
+
+        </button>
+
+        <button class="sound-button"
+                onclick="speak('Hey human! Let\'s play?')">
+
+            🔊 Hear the robot
+
+        </button>
+
+    </section>
+
+
+    <!-- ==================================
+         GAME SCREEN
+    =================================== -->
+
+    <section id="gameScreen" hidden>
+
+        <h1>Choose your move!</h1>
+
+        <div class="timer">
+
+            <svg viewBox="0 0 100 100">
+
+                <circle class="timer-background"
+                        cx="50" cy="50" r="45"/>
+
+                <circle id="timerRing"
+                        class="timer-progress"
+                        cx="50" cy="50" r="45"/>
+
+            </svg>
+
+            <div class="timer-number"
+                 id="timerNumber">
+
+                10
+
+            </div>
+
+        </div>
+
+        <p class="subtitle" id="moveHint">
+            Select before the time runs out!
+        </p>
+
+        <div class="choices">
+
+            <button class="choice"
+                    onclick="selectChoice('rock')">
+
+                <svg class="hand-icon">
+                    <use href="#rock"/>
+                </svg>
+
+                <span class="choice-name">
+                    ROCK
+                </span>
+
+            </button>
+
+            <button class="choice"
+                    onclick="selectChoice('paper')">
+
+                <svg class="hand-icon">
+                    <use href="#paper"/>
+                </svg>
+
+                <span class="choice-name">
+                    PAPER
+                </span>
+
+            </button>
+
+            <button class="choice"
+                    onclick="selectChoice('scissors')">
+
+                <svg class="hand-icon">
+                    <use href="#scissors"/>
+                </svg>
+
+                <span class="choice-name">
+                    SCISSORS
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         RESULT SCREEN
+    =================================== -->
+
+    <section id="resultScreen" hidden>
+
+        <div class="battle" id="battle">
+
+            <div class="battle-card">
+
+                <h3>YOU</h3>
+
+                <svg class="hand-icon"
+                     id="playerImage">
+                </svg>
+
+                <p id="playerName"></p>
+
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="battle-card">
+
+                <h3>ROBOT</h3>
+
+                <svg class="hand-icon"
+                     id="computerImage">
+                </svg>
+
+                <p id="computerName"></p>
+
+            </div>
+
+        </div>
+
+        <div id="resultText"
+             class="result-text">
+        </div>
+
+        <p class="subtitle"
+           id="robotDialogue">
+        </p>
+
+        <p class="next-round" id="nextRound" role="status"></p>
+
+    </section>
+
+    <button class="exit-button" id="exitButton" onclick="goHome()" hidden>
+        EXIT GAME
+    </button>
+
+    <section class="memory-panel" id="memoryPanel" aria-label="Robot memory">
+        <div class="memory-header">
+            <h3>🧠 Robot Memory</h3>
+            <span class="memory-count" id="memoryCount">Loading...</span>
+        </div>
+        <p class="memory-empty" id="memoryEmpty" hidden>No rounds played yet.</p>
+        <div class="memory-scroll" id="memoryTable" hidden>
+            <table class="memory-table">
+                <thead><tr><th>Round</th><th>You</th><th>Robot</th><th>Result</th></tr></thead>
+                <tbody id="memoryRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
