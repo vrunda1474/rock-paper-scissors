@@ -1,4 +1,7 @@
-# rock-paper-scissors
+# Rock Paper Scissors
+
+**[Play the game online](https://vrunda1474.pythonanywhere.com/)**
+
 An interactive Rock Paper Scissors web game built using Python, Flask and SQLite, featuring voice prompts, animated robot reactions and score tracking.
 
 A browser game by Vrunda Lombar. Choose a move within ten seconds and watch the robot react to the result. The robot picks at random. Its memory lets you review past rounds.
