@@ -6,6 +6,12 @@ An interactive Rock Paper Scissors web game built using Python, Flask and SQLite
 
 A browser game by Vrunda Lombar. Choose a move within ten seconds and watch the robot react to the result. The robot picks at random. Its memory lets you review past rounds.
 
+## Screenshots
+
+| Welcome | Choose a move | Round result |
+| :---: | :---: | :---: |
+| [![Robot greeting and Play Now button](screenshots/welcome.jpg)](screenshots/welcome.jpg) | [![Rock, paper and scissors with eight seconds left](screenshots/countdown.jpg)](screenshots/countdown.jpg) | [![Both players picked paper and the draw appears in the round history](screenshots/result.jpg)](screenshots/result.jpg) |
+
 ## Play locally
 With Python 3.10 or newer installed, open a terminal in the folder containing `flask_app.py`. Run these commands in a virtual environment.
 
